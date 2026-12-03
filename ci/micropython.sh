@@ -1,6 +1,6 @@
 export TERM=${TERM:="xterm-256color"}
 
-# cache buster: 2026-12-03
+# cache buster: 2026-12-03.2
 
 MICROPYTHON_FLAVOUR="pimoroni"
 MICROPYTHON_VERSION="feature/v4.0.0"
