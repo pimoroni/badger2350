@@ -28,7 +28,7 @@ add_compile_options(-fno-math-errno)   # hardware VSQRT on the M33 FPU (safe: MP
 # main(). newlib's malloc pads the break to the next 4K page, so one page fits
 # only when __bss_end__ lands in the first ~2984 bytes of a page. c_heap.ld
 # fails the link when it doesn't.
-set(MICROPY_C_HEAP_SIZE 4096)
+set(MICROPY_C_HEAP_SIZE 8192)
 cmake_language(DEFER CALL target_link_options ${MICROPY_TARGET} PRIVATE -Wl,${MICROPY_BOARD_DIR}/c_heap.ld)
 
 # Enable PSRAM, should pick up CS and size from
