@@ -53,7 +53,12 @@ int mp_hal_is_pin_reserved(int n);
 #define MICROPY_HW_USB_VID                      (0x2e8a)
 #define MICROPY_HW_USB_PID                      (0x1100)
 
-#define MICROPY_HW_USB_MSC                      (0)
+#define MICROPY_HW_USB_MSC                      (1)
+#define MICROPY_HW_USB_MSC_EXTERNAL             (1)
+#define MICROPY_HW_USB_MSC_INTERFACE_STRING     "Badger Drive"
+#define MICROPY_HW_USB_MSC_INQUIRY_VENDOR_STRING "Pimoroni"
+#define MICROPY_HW_USB_MSC_INQUIRY_PRODUCT_STRING "Badger 2350"
+#define MICROPY_HW_USB_BCD_DEVICE               (0x0400)
 #define MICROPY_HW_USB_CDC_AUX                  (1)
 #define MICROPY_HW_USB_CDC_INTERFACE_STRING     "Badger REPL"
 #define MICROPY_HW_USB_CDC_AUX_INTERFACE_STRING "Badger Debug"

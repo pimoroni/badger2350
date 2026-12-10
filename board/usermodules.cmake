@@ -74,3 +74,6 @@ if(NOT BADGEWARE_VERSION)
 endif()
 message("Badgeware firmware version: ${BADGEWARE_VERSION}")
 target_compile_definitions(usermod_cdcaux INTERFACE BADGEWARE_MODEL="badger2350" BADGEWARE_VERSION="${BADGEWARE_VERSION}")
+
+include(${BADGEWARE_DEBUG_DIR}/device/drive/micropython.cmake)
+badgeware_drive(BOARD badger VERSION "${BADGEWARE_VERSION}")
