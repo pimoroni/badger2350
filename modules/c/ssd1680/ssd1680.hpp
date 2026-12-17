@@ -38,6 +38,10 @@ namespace pimoroni {
     bool inverted = true; // Makes 0 black and 1 white, as is foretold.
     bool blocking = true;
 
+    bool partial_base_valid = false; // the previous image is known, so a partial update can be made from it
+    bool partial_pending = false;    // the previous image is still in the backbuffer, not yet in WRAM_R
+    uint32_t partial_count = 0;      // partial updates since the last full one
+
   public:
     SSD1680() {
       // configure spi interface and pins
@@ -74,6 +78,15 @@ namespace pimoroni {
     //--------------------------------------------------
   public:
     void update();
+
+    // Update only the pixels that have changed, in black and white, without
+    // flashing the screen. More passes are slower but give a darker black.
+    //
+    // Does a full update instead if the previous image isn't known, or to clear
+    // any ghosting after full_every partial updates (0 for never). Returns true
+    // if the update was partial.
+    bool partial_update(uint8_t passes = 2, uint32_t full_every = 20);
+
     uint32_t *get_framebuffer();
 
     void busy_wait();
@@ -89,6 +102,9 @@ namespace pimoroni {
 
   private:
     void setup();
+    void write_plane(uint8_t reg, uint8_t bit);
+    void activate(uint8_t sequence);
+    void full_update(uint8_t bw_bit, uint8_t sequence);
 
     void read(uint8_t reg, size_t len, uint8_t *data);
     void command(uint8_t reg, std::initializer_list<uint8_t> values);

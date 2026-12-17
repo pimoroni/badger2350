@@ -4,6 +4,7 @@
 
 static MP_DEFINE_CONST_FUN_OBJ_1(ssd1680___del___obj, ssd1680___del__);
 static MP_DEFINE_CONST_FUN_OBJ_1(ssd1680_update_obj, ssd1680_update);
+static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(ssd1680_partial_update_obj, 1, 3, ssd1680_partial_update);
 static MP_DEFINE_CONST_FUN_OBJ_3(ssd1680_command_obj, ssd1680_command);
 static MP_DEFINE_CONST_FUN_OBJ_2(ssd1680_update_speed_obj, ssd1680_update_speed);
 static MP_DEFINE_CONST_FUN_OBJ_2(ssd1680_blocking_obj, ssd1680_blocking);
@@ -13,6 +14,7 @@ static MP_DEFINE_CONST_FUN_OBJ_1(ssd1680_busy_obj, ssd1680_busy);
 static const mp_rom_map_elem_t ssd1680_locals[] = {
     { MP_ROM_QSTR(MP_QSTR___del__), MP_ROM_PTR(&ssd1680___del___obj) },
     { MP_ROM_QSTR(MP_QSTR_update), MP_ROM_PTR(&ssd1680_update_obj) },
+    { MP_ROM_QSTR(MP_QSTR_partial_update), MP_ROM_PTR(&ssd1680_partial_update_obj) },
     { MP_ROM_QSTR(MP_QSTR_command), MP_ROM_PTR(&ssd1680_command_obj) },
     { MP_ROM_QSTR(MP_QSTR_speed), MP_ROM_PTR(&ssd1680_update_speed_obj) },
     { MP_ROM_QSTR(MP_QSTR_blocking), MP_ROM_PTR(&ssd1680_blocking_obj) },
