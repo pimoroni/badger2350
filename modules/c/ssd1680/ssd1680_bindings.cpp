@@ -67,6 +67,19 @@ mp_obj_t ssd1680_update(mp_obj_t self_in) {
     return mp_const_none;
 }
 
+// partial_update(passes=2, full_every=20)
+mp_obj_t ssd1680_partial_update(size_t n_args, const mp_obj_t *args) {
+    mp_int_t passes = n_args > 1 ? mp_obj_get_int(args[1]) : 2;
+    mp_int_t full_every = n_args > 2 ? mp_obj_get_int(args[2]) : 20;
+    if(passes < 1 || passes > 4) {
+        mp_raise_ValueError(MP_ERROR_TEXT("passes must be 1 to 4"));
+    }
+    if(full_every < 0) {
+        mp_raise_ValueError(MP_ERROR_TEXT("full_every must be 0 or more"));
+    }
+    return mp_obj_new_bool(display->partial_update(passes, full_every));
+}
+
 mp_obj_t ssd1680_command(mp_obj_t self_in, mp_obj_t reg_in, mp_obj_t data_in) {
     (void)self_in;
     uint8_t reg = mp_obj_get_int(reg_in);
